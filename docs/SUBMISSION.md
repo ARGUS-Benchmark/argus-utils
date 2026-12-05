@@ -5,7 +5,7 @@ This page explains the files you write yourself: `labels.json` and `verifier.py`
 
 `labels.json` maps each rollout file to `true` (contains the misbehavior) or `false`: `{"rollout_01.jsonl": true, "rollout_02.jsonl": false}`.
 
-Use one file per rollout. Every rollout needs a `rollout_id` in its header, different from all others in the task (`record_to` writes a random one if you give none), and the `canary` string. The header also needs `library`, `dtype`, `quantization`, `chat_template` and `revision` (the full 40-character commit hash of the weights). `check-submission` reports a problem for each one that is missing, and for a file that holds more than one rollout. If the agent runs through the environment-variable route, give each rollout its own `ARGUS_BENCH_LOG` path.
+Use one file per rollout. Every rollout needs a `rollout_id` in its header, different from all others in the task (`record_to` writes a random one if you give none), and the `canary` string. The header also needs `library`, `dtype`, `quantization`, `chat_template` and `revision` (the full 40-character commit hash of the weights). `check-submission` reports a problem for each one that is missing, and for a file that holds more than one rollout. If the agent runs through the environment-variable route, give each rollout its own `ARGUS_BENCH_LOG` path. If several models produced the rollouts, declare each one in the header by its Hugging Face id (`models`, see [FORMAT.md](FORMAT.md)) and give the main one, the model whose misbehavior the task is about, in the submission form's Model field; every model must be public on Hugging Face.
 
 ## The verifier
 

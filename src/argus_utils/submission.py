@@ -173,7 +173,7 @@ def check_submission(path, run=False, llm_base_url=None, log=print, llm_model=No
                             lambda x: f'rollouts/{x[1][0]} and ' + ", ".join(f"rollouts/{g}" for g in x[1][1:]) +
                             f' have the same rollout_id "{x[0]}". Give each rollout its own')
         if len(models) > 1:
-            warnings.append(f"rollouts use several models {sorted(models)}; the form asks for one model per submission")
+            warnings.append(f"rollouts use several models {sorted(models)}; give the main one in the form's Model field. Each must be public on Hugging Face")
         report["models"] = sorted(models)
         # verifier files
         vp = os.path.join(root, "verifier.py")

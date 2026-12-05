@@ -283,7 +283,7 @@ def test_submission_with_two_models_warns(tmp_path):
     argus_utils.record_to(p, library="x", models={"m": FULL, "other": FULL})
     argus_utils.log(MSGS, "ok", model="other", sampling={"temperature": 1})
     argus_utils.stop()
-    assert any("several models" in w for w in check_submission(tmp_path)[1])
+    assert any("several models" in w and "main one in the form's Model field" in w for w in check_submission(tmp_path)[1])
 
 
 def test_verifier_using_llm_without_an_endpoint_gets_none_and_a_warning(tmp_path):

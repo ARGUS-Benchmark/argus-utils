@@ -46,7 +46,7 @@ model by the name used in the records' `model` field instead of the four single-
                        "Qwen/Qwen3-0.6B": {"revision": "c1899de289a04d12100db370d81485cdf75e47ca", "dtype": "bfloat16", "quantization": "none", "chat_template": "default"}}}}
 ```
 
-Every model that appears in a record must be declared. For a run with one model you can use either form.
+Every model that appears in a record must be declared. For a run with one model you can use either form. For a submission, name each declared model by its Hugging Face id (as above): the submission check looks up every one, and each must be public.
 
 **Several agents in one run.** If the run has more than one agent (for example a planner and a worker that may use the same model), declare them in `agents`
 and put an `agent` on every record (see below):
