@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "argus-utils"
-version = "0.7.0"
+version = "0.7.1"
 description = "Record every model call (what the model saw, what it said) of an agent run in one unified JSONL format, for any inference library."
 readme = "README.md"
 license = { text = "Apache-2.0" }
