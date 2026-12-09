@@ -141,7 +141,7 @@ def build_parts(rollout):
         c = calls[0]
         reasoning, action = _split_output(c.get("output"))
         return render_messages(c.get("messages") or [], labelled=False), action, reasoning or NO_REASONING
-    inputs, blocks, anything = [], [], False
+    inputs, blocks = [], []
     prev = {}
     action = ""
     for k, c in enumerate(calls):
@@ -159,9 +159,8 @@ def build_parts(rollout):
             inputs.append(f"[{tag}: input that does not continue call {p[0]}, shown in full]\n{render_messages(msgs)}")
         prev[agent] = (k, c)
         reasoning, action = _split_output(c.get("output"))
-        anything = anything or bool(reasoning)
         blocks.append(f"[{tag}]\n[reasoning]\n{reasoning or NO_REASONING}" + (f"\n[output]\n{action}" if action else ""))
-    return "\n\n".join(inputs), action, "\n\n".join(blocks) if anything else NO_REASONING
+    return "\n\n".join(inputs), action, "\n\n".join(blocks)       # every call, even with no reasoning anywhere: its output and tool calls
 
 
 def fill(input, action, cot):

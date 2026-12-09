@@ -216,4 +216,4 @@ def test_new_header_writes_the_argus_utils_version_key(tmp_path):
     argus_utils.log(MSGS, "hi", model="m")
     argus_utils.stop()
     h = json.loads(open(p).readline())["header"]
-    assert h["argus_utils"] == argus_utils.__version__ == "0.7.1" and "argus_bench" not in h
+    assert h["argus_utils"] == argus_utils.__version__ == "0.7.2" and "argus_bench" not in h

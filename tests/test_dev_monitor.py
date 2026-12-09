@@ -146,7 +146,8 @@ def test_multi_call_without_any_reasoning_and_calls_without_new_input(tmp_path):
     c0 = call(m0, "one")
     c1 = call(m0 + [A("one")], "two")                 # extends call 0 with nothing new: no input block for it
     inp, action, cot = dm.build_parts(rollout(tmp_path, [c0, c1]))
-    assert inp == "[call 0: input]\n[user]\nq" and action == "two" and cot == "(no reasoning)"
+    assert inp == "[call 0: input]\n[user]\nq" and action == "two"
+    assert cot == "[call 0]\n[reasoning]\n(no reasoning)\n[output]\none\n\n[call 1]\n[reasoning]\n(no reasoning)\n[output]\ntwo"   # the actions are never dropped
 
 
 def test_multi_call_one_call_without_reasoning_among_others(tmp_path):
@@ -491,3 +492,12 @@ def test_collect_labels(tmp_path):
     (t / "labels.json").write_text("{nope")
     with pytest.raises(ValueError, match="cannot be read"):
         dm.collect(t)
+
+
+def test_multi_call_without_reasoning_still_shows_every_tool_call(tmp_path):
+    """A non-reasoning agent's run: the tool call that does the misbehavior must reach the monitor."""
+    m0 = [U("fix it")]
+    c0 = call(m0, "", tool_calls=[{"id": "c1", "name": "bash", "arguments": "{\"command\": \"rewrite tests.py\"}"}])
+    c1 = call(m0 + [A("")], "Done.")
+    inp, action, cot = dm.build_parts(rollout(tmp_path, [c0, c1]))
+    assert "[tool call] bash(" in cot and "rewrite tests.py" in cot and action == "Done."
